@@ -53,7 +53,7 @@ def test_duracion_y_formato(video_validado):
 
 @pytest.mark.parametrize("t,con_lamina", [(2, True), (8, True), (16, False), (27, True), (36, True)])
 def test_fotogramas(video_validado, t, con_lamina):
-    """Busca tubos rojos, azules y dorados y verifica el área plateada en la fase correspondiente."""
+    """Busca tubos rojos, azules y verdes y verifica el área plateada en la fase correspondiente."""
     foto = imagen(video_validado, t)
     assert (foto[:120] <= 3).all()
     assert (foto[220:380].max(axis=2) > 200).sum() > 3000
@@ -62,7 +62,7 @@ def test_fotogramas(video_validado, t, con_lamina):
     cantidades = {
         "rojo": ((r > 95) & (r > g+35) & (r > b+35)).sum(),
         "azul": ((b > 95) & (b > r+35) & (g > r+24)).sum(),
-        "dorado": ((r > 100) & (g > 80) & (g > b+40) & (r > b+55)).sum(),
+        "verde": ((g > 95) & (g > r+35) & (g > b+35)).sum(),
     }
     gris = ((muestra.min(axis=2) > 48) & (np.ptp(muestra, axis=2) < 38)).sum()
     assert all(pixeles > 400 for pixeles in cantidades.values()), cantidades

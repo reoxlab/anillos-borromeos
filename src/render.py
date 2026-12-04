@@ -19,7 +19,7 @@ from src.geometria import BASE, anillos, malla
 ANCHO, ALTO = 1080, 1920
 FPS, DURACION = 30, 45
 DESPLAZAMIENTO_VERTICAL = 144
-COLORES = [(1., .14, .09), (.14, .63, 1.), (.98, .73, .10)]
+COLORES = [(1., .14, .09), (.14, .63, 1.), (.10, .72, .30)]
 SERIF = "/usr/share/fonts/opentype/urw-base35/P052-Roman.otf"
 SANS = "/usr/share/fonts/truetype/lato/Lato-Medium.ttf"
 
