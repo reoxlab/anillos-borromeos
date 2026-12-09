@@ -13,4 +13,4 @@ Se construyeron tres elipses en los planos xy, yz y zx, relacionadas por rotacio
 
 Se eligió Python con VTK y sombreado de Phong. El montaje vertical de 1080 × 1920 se generó en Magi, a 30 fotogramas por segundo, con una duración de 45 s. Se reutilizó «Heroic Age» de Kevin MacLeod con crédito de la edición histórica CC BY 3.0. El etiquetado del grafo de código queda pendiente.
 
-Se deja el texto de publicación para revisión de Francisco. [Referencia visual](https://www.instagram.com/reel/DdT8D2Gh7mz/).
+Se deja el texto de publicación para revisión de Francisco..
