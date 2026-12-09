@@ -1,5 +1,6 @@
 numpy>=2.0
 scipy>=1.13
 Pillow>=11
+Pygments>=2.18
 vtk==9.5.2
 pytest>=8

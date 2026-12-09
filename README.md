@@ -2,16 +2,15 @@
 
 Los anillos borromeos forman un enlace de tres componentes. Al retirar cualquiera de ellas, las dos restantes se pueden separar. Se construyen tres elipses congruentes en planos perpendiculares y se usa el algoritmo de Seifert para obtener una lámina orientable que tiene exactamente esas tres curvas discretizadas como frontera.
 
-## Reproducción en Magi
+## Reproducción en SAL-9000 (v1.1.0)
 
-Se requiere Python 3, FFmpeg con `libx264` y las fuentes P052 y Lato. En Ubuntu las fuentes se proporcionan en `fonts-urw-base35` y `fonts-lato`. El render usa el contexto fuera de pantalla de VTK y admite Mesa por software.
+Se requiere Python 3, FFmpeg con `libx264`, la tipografía Montserrat y VTK 9.5.2. En ARM64 (`SAL-9000`), donde `vtk==9.5.2` no tiene wheel en PyPI, se instala el paquete del sistema `python3-vtk9` (`9.5.2+dfsg4-3ubuntu1`) y se enlaza al entorno virtual mediante `--system-site-packages`. El render usa el contexto fuera de pantalla de VTK con Mesa por software. La v1.1.0 reutiliza exactamente los parámetros geométricos ya verificados sin volver a ejecutar `src.busqueda`.
 
 ```bash
-python3 -m venv .venv
+python3 -m venv --system-site-packages .venv
 source .venv/bin/activate
-python3 -m pip install -r requirements.txt
-nice -n 19 python3 -m src.busqueda
-nice -n 19 python3 -m src.render --salida video/anillos-borromeos-v010-9x16.mp4
+python3 -m pip install numpy scipy Pillow Pygments pytest
+nice -n 19 python3 -m src.render --salida video/anillos-borromeos-v110-9x16.mp4
 nice -n 19 pytest -q
 ```
 

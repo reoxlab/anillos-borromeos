@@ -1,149 +1,134 @@
-# SPEC — anillos-borromeos v1.0.0 (Reox Lab)
+# SPEC — anillos-borromeos v1.1.0 (RE-RENDER, esqueleto maestro)
 
-## 1. Objetivo y origen
+## Contexto
 
-Versión Reox Lab del reel de @philosophyofphys «Borromean surface»
-(https://www.instagram.com/reel/DdT8D2Gh7mz/, 16,8 mil likes, verificado por
-navegador 2026-12-04): tres anillos borromeos con la superficie plateada cuya
-frontera son los tres anillos, rotando lento en 3D sobre fondo negro, ~28–30 s
-en bucle, sin narración, música «Cornfield Chase» de Hans Zimmer CON DERECHOS
-(no usar).
+Re-render de `anillos-borromeos` v1.0.0 a v1.1.0. La v1.0.0 NO cumple
+el esqueleto maestro (guía de marca §2.3): no hay logo v2 ni cabecera
+«REOX LAB», no hay pregunta de gancho en 0–3 s, la pastilla de
+herramienta está en la franja inferior (y≈1730) en vez de bajo la
+cabecera, no hay fragmento de código a mitad del vídeo, no hay
+veredicto separado a 36–42 s y la tarjeta final es sobre fondo NEGRO
+(no vino), con «Suscríbete» sin ¡! y @reoxlab en blanco. La geometría,
+la superficie de Seifert y los números medidos NO cambian. El texto de
+publicación se conserva tal cual (`docs/texto-publicacion.md` en el
+repo; `~/workspace/reoxlab/anillos-borromeos-texto-publicacion.md`).
+**Agendado vie 1 ene 2027 19:00 CST.** FB y YouTube ya están
+programados EN PLATAFORMA con la v1.0.0 (FB reel 4234575756846968,
+YT Short LB1IN_bOcfA) y CONSERVAN la v1.0.0; solo se actualiza el cron
+de IG/Threads.
 
-Concepto (teoría de nudos, enlace brunniano): los tres anillos están
-enlazados en conjunto, pero ningún par está enlazado por sí solo; quitar
-cualquiera de los tres libera a los otros dos.
+Repo: `/home/rixuko/anillos-borromeos` (rama `dev`, remoto `origin`
+Gitea `fpena/anillos-borromeos`). Geometría y render: Python + VTK
+(offscreen con Mesa). Música CC BY 3.0: `assets/heroic-age.mp3`
+(ya en el repo; media −19,0 dB, máx −2,5 dB en la v1.0.0 — NO
+renormalizar, el nivel ya está en objetivo ≈ −20 dB). Logo v2:
+`/home/rixuko/logo-v2.png`.
 
-## 2. Geometría real de los anillos (nada dibujado ni actuado)
+## PROHIBIDO re-calcular la topología
 
-Construcción requerida: TRES ELIPSES EN PLANOS MUTUAMENTE PERPENDICULARES,
-congruentes entre sí por rotación de 120° alrededor del eje (1,1,1).
+La geometría y la superficie YA están construidas y verificadas
+(`src/geometria.py`, `src/topologia.py`, `docs/modelo.md`). **NO se
+vuelve a correr la búsqueda de parámetros (`src/busqueda.py`) ni se
+recalcula la superficie.** El re-render es SOLO un re-corte del vídeo
+a partir de la misma geometría y los mismos números medidos. Si el
+render necesita regenerar la malla, lo hace desde los parámetros ya
+verificados en `docs/modelo.md`, sin cambiarlos.
 
-- Define UN anillo como una elipse en el plano z = d, con centro (u, v, d),
-  semiejes A y B y ángulo de rotación φ dentro de su plano.
-- Genera los otros dos anillos rotando ese anillo 120° y 240° alrededor del
-  eje (1,1,1). Así los tres planos son z = d, x = d, y = d (permutados) y los
-  tres anillos son congruentes por construcción.
-- Busca numéricamente los parámetros (A, B, d, u, v, φ) que cumplan TODAS las
-  condiciones de verificación de la sección 4. Si esa familia no admite
-  solución, usa como alternativa el diagrama plano 3-veces simétrico con
-  alturas z alternadas en los cruces (cada anillo pasa por encima de un vecino
-  y por debajo del otro) y documenta el cambio en docs/modelo.md.
-- Radio del tubo de cada anillo: entre 0,03 y 0,05 veces el tamaño
-  característico del anillo (que el tubo se vea delgado como en el original).
-- Colores de los anillos: azul, rojo y verde (como el original), brillantes,
-  con reflejo especular.
+## Entrega
 
-## 3. La superficie de Borromeo (superficie de Seifert real)
+- Vídeo: `video/anillos-borromeos-v110-9x16.mp4`, **45,0 s exactos**,
+  1080×1920, 30 fps, h264, **con pista de audio real** (música CC BY
+  3.0, sin voz genérica, sin narración). (`video/` está en
+  `.gitignore`: el vídeo NO se commitea; el commit lleva solo código,
+  tests y docs.)
+- Español en pantalla, **Montserrat** (la serif del título de la
+  v1.0.0 se sustituye por Montserrat según la guía de marca),
+  **una cifra por plano**.
+- Sin leyenda de crédito al autor original en el vídeo (la v1.0.0 no
+  la lleva y la v1.1.0 tampoco).
+- Toda función nueva o tocada lleva comentario/docstring en español.
+- Tests en verde (pytest del proyecto, desde la raíz).
+- Commit en `dev` + push a `origin/dev`. Informe con HEAD, tests,
+  md5 del vídeo y números medidos.
 
-- La superficie debe ser una superficie orientable real cuya frontera sean
-  EXACTAMENTE los tres anillos.
-- Construcción requerida: algoritmo de Seifert a partir del diagrama
-  proyectado de los anillos (proyección sobre el plano perpendicular a
-  (1,1,1), que es la vista 3-veces simétrica): detectar los cruces,
-  suavizarlos según la orientación (círculos de Seifert), tapar cada círculo
-  con un disco triangulado y unir los discos con bandas de media vuelta en
-  cada cruce original. Después, suavizado laplaciano de la malla con la
-  frontera fija para que se vea lisa, con pliegues en forma de silla de
-  montar como en el original.
-- Topología exigida: género 1 con 3 componentes de frontera, es decir
-  característica de Euler χ = 2 − 2g − b = −3. (Un «pantalón» de género 0 NO
-  existe para este enlace: el género mínimo de los anillos borromeos es 1.
-  Si la construcción da χ ≠ −3, está mal y hay que corregirla, no ignorarla.)
-- Aspecto: UNA sola lámina continua, lisa y metálica, gris claro/plateada,
-  con reflejos especulares blancos muy marcados. Sin borde plateado propio:
-  sus bordes son los tres anillos de colores.
+## Esqueleto maestro (45 s, guía §2.3)
 
-## 4. Verificaciones topológicas (tests obligatorios, no opcionales)
+Capas fijas: logo v2 (gráfico, no solo texto) en cabecera desde el
+fotograma 0 junto a `REOX LAB`; pastilla «Geometría y render ·
+Python + VTK» bajo la cabecera (y ≈ 130–200), nunca en la franja
+inferior; simulación a cuadro completo 9:16; música CC BY 3.0; zonas
+seguras libres.
 
-Implementa en `tests/` con pytest:
+1. **0–3 s — Gancho:** los anillos y la superficie YA girando desde
+   el fotograma 0, con la pregunta en grande encima (1 línea):
+   «¿Qué pasa si quitas un anillo?». Cero código. Nada de portada
+   estática ni de título sin pregunta.
+2. **3–10 s — Referencia:** los tres anillos enlazados en conjunto;
+   se señala que ningún par está enlazado por sí solo (enlace por
+   pares = 0).
+3. **10–20 s — Cambio:** la superficie se desvanece y solo quedan
+   los tres anillos girando.
+4. **20–24 s — Núcleo técnico:** sobre la simulación, fragmento
+   FIJO de 1–6 líneas clave del código real (la construcción de las
+   elipses congruentes por rotación de 120° alrededor de (1,1,1) o
+   el cálculo del invariante triple), letra grande. El archivo
+   completo queda en el repo y enlazado en la descripción.
+5. **24–36 s — Contraste:** la superficie vuelve y sigue la
+   rotación; se muestran las cifras medidas: χ = −3, género 1,
+   3 fronteras.
+6. **36–42 s — Veredicto:** se responde la pregunta inicial con el
+   número MEDIDO: «Quita uno y los otros dos se liberan» —
+   invariante triple de Milnor **μ̄₁₂₃ = −1**.
+7. **42–45 s — Tarjeta final (3 s, diseño único):** fondo vino
+   `#80001E`, «¡Suscríbete!» en dorado, lema «Ciencia y tecnología
+   sin humo» en blanco, `@reoxlab` en dorado. Solo al final.
 
-1. `test_sin_auto_interseccion`: ningún anillo se corta a sí mismo; la
-   distancia mínima entre cada par de anillos es > 0 (reportar el valor).
-2. `test_enlace_por_pares`: número de enlace de Gauss entre cada par de
-   anillos = 0 con tolerancia |lk| < 0,05 (integral de Gauss discretizada con
-   suficientes muestras para que el error numérico sea < 0,02).
-3. `test_enlace_triple`: invariante triple de Milnor μ̄₁₂₃ = ±1. Método:
-   conteo de intersecciones con signo de una superficie de Seifert de un
-   anillo con los otros dos (documentar el método en docs/modelo.md). Como
-   evidencia secundaria, derivar el mismo valor de la palabra de trenza
-   (σ1·σ2⁻¹)³ por expansión de Magnus.
-4. `test_frontera_superficie`: las aristas de frontera de la malla de la
-   superficie coinciden con las tres polilíneas de los anillos (distancia de
-   Hausdorff < tolerancia declarada) y la malla es orientable y manifold.
-5. `test_euler`: χ de la malla = −3 (género 1, 3 fronteras).
-6. `test_congruencia`: los tres anillos se mapean entre sí por rotación de
-   120° alrededor de (1,1,1) (dentro de tolerancia numérica).
-7. Tests de render/vídeo: fotogramas 1080×1920, no negros, con presencia de
-   los tres colores de anillo y de la superficie plateada; vídeo con la
-   duración declarada.
+## Números (NO cambian; verificados en la v1.0.0)
 
-Ningún test topológico puede quedar en `skip` ni con la tolerancia inflada
-para que pase: si un número no sale, la geometría está mal y se corrige la
-geometría.
+| Magnitud | Valor |
+|---|---:|
+| Distancia mínima entre ejes de anillos | 0,527385948 (los tres pares) |
+| Enlace de Gauss por pares | ≈ 0 (−1,41×10⁻¹⁶, 0, −1,41×10⁻¹⁶) |
+| Invariante triple de Milnor μ̄₁₂₃ | **−1** |
+| Característica de Euler χ | **−3** (género 1, 3 fronteras) |
+| Malla de la superficie | 7 443 vértices, 21 618 aristas, 14 172 triángulos |
+| Hausdorff frontera–anillos | 0 |
 
-## 5. Render y animación
+## Qué quitar respecto a v1.0.0
 
-- Antes de programar el render, comprueba qué hay instalado en Magi:
-  Blender, PyVista/VTK, POV-Ray, numba. Orden de preferencia: Blender
-  (Eevee) > PyVista/VTK > POV-Ray > rasterizador propio en NumPy con
-  z-buffer y sombreado de Phong (con multiprocessing por fotograma) >
-  matplotlib 3D (último recurso: su sombreado no da metal). Documenta la
-  elección en docs/modelo.md.
-- El metal plateado exige especular fuerte: en Phong, especular alto y
-  difuso bajo; en Blender, material metálico con rugosidad baja.
-- Vídeo vertical 9:16 (1080×1920), 30 fps, duración ~45 s (el original es un
-  bucle de ~30 s; 45 s permite una vuelta y media de rotación lenta y da
-  tiempo a la fase sin superficie y a la explicación en español).
-- Animación: rotación 3D lenta y suave del conjunto (~una vuelta por 30 s),
-  encuadre fijo, fondo completamente negro. Título arriba centrado, en blanco
-  y tipografía serif: «Superficie de Borromeo» (en español, como todo el
-  vídeo). Fases:
-  a) 0–~12 s: conjunto completo girando (anillos + superficie).
-  b) ~12–~20 s: la superficie se desvanece y solo quedan los tres anillos
-     girando, con el texto en español: «Tres anillos enlazados… pero de dos
-     en dos, no lo están».
-  c) ~20–~38 s: la superficie vuelve y sigue la rotación; texto: «Quita uno
-     y los otros dos se liberan».
-  d) Cierre: tarjeta de suscripción corta, solo al final, con el lema
-     «Ciencia y tecnología sin humo» y @reoxlab.
-- Todo el texto en pantalla en español; unidades métricas (aquí no hay
-  magnitudes físicas con unidades; no inventar ninguna).
-- Música: «Heroic Age» de Kevin MacLeod, CC-BY 3.0 (la usada en otros vídeos
-  Reox Lab; busca el archivo de audio ya usado en Magi o en el workspace; si
-  no está, usa otra pista CC-BY documentada y anótala). Sin voz genérica.
-- Crédito en pantalla con la herramienta usada (p. ej. «Geometría y render:
-  Python + Blender» según lo que realmente se use).
+- El título sin pregunta y sin cabecera (ahora gancho con pregunta
+  + logo v2 + «REOX LAB» desde t=0).
+- La pastilla de herramienta en la franja inferior (ahora bajo la
+  cabecera).
+- La tarjeta final sobre fondo negro (ahora el diseño vino único).
+- «Suscríbete» sin ¡! y @reoxlab en blanco (ahora «¡Suscríbete!»
+  dorado y @reoxlab dorado).
+- La tipografía serif del título (ahora Montserrat en todo el vídeo).
 
-## 6. Entregables (todos obligatorios)
+## Render
 
-- Código en `src/` (o estructura equivalente) con docstring en español en
-  TODAS las funciones sin excepciones: qué hace, parámetros, qué devuelve y
-  lo no obvio.
-- `README.md` (qué es, cómo se reproduce, cómo se corre, números
-  verificados) y `docs/modelo.md` (construcción geométrica, método de
-  verificación topológica, elección del render, números medidos).
-- `tests/` con pytest, todos en verde; `pytest` debe correrse desde la raíz
-  del repo.
-- Nota en Obsidian (baúl /home/reox/reoxlab/ReoxLab/Notas/, carpeta
-  `Proyectos/anillos-borromeos/`): resumen, números y decisiones.
-- Texto de publicación en `~/workspace/reoxlab/anillos-borromeos-texto-publicacion.md`
-  (título, descripción y hashtags; NO publicar nada en redes).
-- `graphify-out/` con `graphify extract . --code-only` +
-  `graphify cluster-only . --no-label` (la llave Gemini está vacía, el
-  etiquetado queda pendiente) y `graphify-out/` en `.gitignore`.
-- Commit + push a `dev` (remoto `origin` ya configurado). Verificar con
-  `git ls-remote origin dev` = HEAD local.
-- Copia del vídeo en `~/workspace/reoxlab/anillos-borromeos-v010-9x16.mp4`.
-- Actualizar el estado en `~/workspace/reoxlab/COLA.md`.
+Reutilizar `src/render.py` adaptando duraciones y escenas al
+esqueleto de arriba (la geometría no cambia). Entorno: crear el venv
+del proyecto (`.venv`, `pip install -r requirements.txt`: numpy,
+scipy, Pillow, vtk==9.5.2, pytest). OJO: SAL-9000 es ARM64 y el venv
+de render de SAL-9000 (`/home/rixuko/venvs/reoxlab-render`) NO tiene
+vtk; si `vtk==9.5.2` no tiene wheel para ARM, usar el paquete del
+sistema (p. ej. `python3-vtk9`) y documentarlo en `docs/modelo.md`
+sin cambiar la versión del render. Render offscreen con Mesa
+(como en la v1.0.0). Añadir/actualizar tests: duración 45,0 s;
+1080×1920; 30 fps; pista de audio presente; primer fotograma con
+simulación en movimiento (no portada); tarjeta final solo en los
+últimos 3 s; logo v2 presente en cabecera.
 
-## 7. Reglas
+## Verificación antes de entregar
 
-- Trabajo como usuario rixuko en Magi, con `nice 19`, sin estorbar a la
-  etapa F de la escudería ni al tuneo GAMG.
-- Render e imágenes siempre en Magi, nunca en la VM.
-- Todo en español y sistema métrico en lo producido para Reox Lab.
-- Si el control de riesgo de ejecución detiene algo, no reintentarlo por
-  cuenta propia: reportarlo como bloqueo.
-- Al terminar, reportar: HEAD, md5 y duración del vídeo, números de enlace
-  verificados (por pares y triple), χ de la superficie y resultado de los
-  tests.
+- `ffprobe`: 1080×1920, 30 fps, 45,0 s, pista de audio presente
+  (AAC; media ≈ −19 dB, sin recorte).
+- Fotogramas leídos: t≈0 (gancho en movimiento + pregunta), t≈22
+  (núcleo técnico), t≈39 (veredicto), t≈43,5 (tarjeta vino).
+- `md5sum` del vídeo anotado en el informe.
+- `git status` limpio tras el push; HEAD = origin/dev
+  (verificar con `git ls-remote origin dev`; NO usar `git log`).
+- Crons (SOLO tras verificar): actualizar SOLO el cron de IG/Threads
+  (`publish-anillos-borromeos-ig-threads`, 1 ene 2027 19:00) a la
+  v1.1.0. FB/YT ya programados en plataforma conservan la v1.0.0.
