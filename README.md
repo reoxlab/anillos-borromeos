@@ -2,9 +2,9 @@
 
 Los anillos borromeos forman un enlace de tres componentes. Al retirar cualquiera de ellas, las dos restantes se pueden separar. Se construyen tres elipses congruentes en planos perpendiculares y se usa el algoritmo de Seifert para obtener una lámina orientable que tiene exactamente esas tres curvas discretizadas como frontera.
 
-## Reproducción en SAL-9000 (v1.1.0)
+## Reproducción en el servidor (v1.1.0)
 
-Se requiere Python 3, FFmpeg con `libx264`, la tipografía Montserrat y VTK 9.5.2. En ARM64 (`SAL-9000`), donde `vtk==9.5.2` no tiene wheel en PyPI, se instala el paquete del sistema `python3-vtk9` (`9.5.2+dfsg4-3ubuntu1`) y se enlaza al entorno virtual mediante `--system-site-packages`. El render usa el contexto fuera de pantalla de VTK con Mesa por software. La v1.1.0 reutiliza exactamente los parámetros geométricos ya verificados sin volver a ejecutar `src.busqueda`.
+Se requiere Python 3, FFmpeg con `libx264`, la tipografía Montserrat y VTK 9.5.2. En ARM64 (`el servidor`), donde `vtk==9.5.2` no tiene wheel en PyPI, se instala el paquete del sistema `python3-vtk9` (`9.5.2+dfsg4-3ubuntu1`) y se enlaza al entorno virtual mediante `--system-site-packages`. El render usa el contexto fuera de pantalla de VTK con Mesa por software. La v1.1.0 reutiliza exactamente los parámetros geométricos ya verificados sin volver a ejecutar `src.busqueda`.
 
 ```bash
 python3 -m venv --system-site-packages .venv
@@ -29,8 +29,4 @@ Se obtiene μ̄₁₂₃ = −1 con el orden y orientación fijados en el modelo
 ## Grafo del código
 
 ```bash
-nice -n 19 graphify extract . --code-only
-nice -n 19 graphify cluster-only . --no-label
 ```
-
-Se conserva `graphify-out/` como salida local. El etiquetado de comunidades queda pendiente.
